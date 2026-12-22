@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b18">
-<title>JODD TOP | Gaming Apps</title>
+<meta name="theme-color" content="#061124">
+<title>JODD TOP | Winter Edition</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #050b18;
-  --blue: #087cff;
-  --cyan: #00d9ff;
-  --white: #ffffff;
-  --muted: #a8bad3;
-  --logo: url("https://raw.githubusercontent.com/cronyff644/website/main/WhatsApp%20Image%202026-10-26%20at%209.43.09%20PM.jpeg");
+  --bg: #040d1c;
+  --blue: #38bdf8;
+  --ice: #a5f3fc;
+  --frost: rgba(200, 238, 255, 0.14);
+  --white: #f0f9ff;
+  --muted: #b6d4e8;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -27,12 +29,54 @@ body {
   color: var(--white);
   font-family: 'Exo 2', sans-serif;
   background:
-    radial-gradient(ellipse at 50% 0%, #087cff35, transparent 42%),
-    radial-gradient(ellipse at 100% 70%, #00d9ff15, transparent 35%),
-    var(--bg);
+    radial-gradient(ellipse at 50% -10%, rgba(125, 211, 252, 0.28), transparent 48%),
+    radial-gradient(ellipse at 95% 35%, rgba(186, 230, 253, 0.12), transparent 36%),
+    radial-gradient(ellipse at 10% 85%, rgba(56, 189, 248, 0.18), transparent 42%),
+    linear-gradient(180deg, #071932 0%, #040d1c 55%, #061326 100%);
+}
+
+/* Snowfall Layer */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  color: #e0f2fe;
+  user-select: none;
+  opacity: 0.75;
+  text-shadow: 0 0 8px rgba(186, 230, 253, 0.8);
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(50vh) translateX(18px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(112vh) translateX(-12px) rotate(360deg);
+  }
 }
 
 a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+header, main, footer {
+  position: relative;
+  z-index: 2;
+}
 
 header {
   position: sticky;
@@ -43,9 +87,11 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #050b18ed;
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid #087cff44;
+  background: rgba(6, 19, 38, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(165, 243, 252, 0.25);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
 }
 
 .brand {
@@ -63,21 +109,22 @@ header {
   height: 45px;
   object-fit: cover;
   border-radius: 12px;
-  border: 1px solid var(--cyan);
-  box-shadow: 0 0 18px #00d9ff55;
+  border: 1px solid var(--ice);
+  box-shadow: 0 0 18px rgba(165, 243, 252, 0.45);
 }
 
-.brand span { color: var(--cyan); }
+.brand span { color: var(--ice); }
 
 .menu-btn {
   width: 43px;
   height: 43px;
-  border: 1px solid #00d9ff77;
+  border: 1px solid rgba(165, 243, 252, 0.45);
   border-radius: 12px;
-  background: #0c1a31;
-  color: var(--cyan);
+  background: rgba(14, 34, 62, 0.65);
+  color: var(--ice);
   font-size: 23px;
   cursor: pointer;
+  backdrop-filter: blur(8px);
 }
 
 .menu {
@@ -87,10 +134,11 @@ header {
   right: 6%;
   width: 210px;
   padding: 12px;
-  border: 1px solid #00d9ff77;
+  border: 1px solid rgba(165, 243, 252, 0.4);
   border-radius: 15px;
-  background: #0d1930;
-  box-shadow: 0 15px 40px #0009;
+  background: rgba(9, 25, 48, 0.92);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
   z-index: 30;
 }
 
@@ -100,39 +148,42 @@ header {
   padding: 12px;
   border-radius: 9px;
   font-size: 17px;
+  transition: .2s;
 }
 
 .menu a:hover {
-  background: #087cff25;
-  color: var(--cyan);
+  background: rgba(165, 243, 252, 0.14);
+  color: var(--ice);
 }
 
 .hero {
-  padding: 65px 20px 45px;
+  padding: 60px 20px 42px;
   text-align: center;
 }
 
-.hero-symbol {
-  width: 125px;
-  height: 125px;
-  margin: 0 auto 25px;
-  object-fit: cover;
-  border: 2px solid var(--cyan);
-  border-radius: 28px;
-  box-shadow: 0 0 35px #087cff55;
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  background: rgba(186, 230, 253, 0.1);
+  color: #e0f2fe;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  backdrop-filter: blur(10px);
 }
 
-.hero-label {
-  display: inline-block;
-  padding: 8px 17px;
-  border: 1px solid #00d9ff66;
-  border-radius: 50px;
-  color: var(--cyan);
-  background: #00d9ff12;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  margin-bottom: 20px;
+.hero-symbol {
+  display: block;
+  width: 125px;
+  height: 125px;
+  margin: 0 auto 22px;
+  object-fit: cover;
+  border: 2px solid #e0f2fe;
+  border-radius: 28px;
+  box-shadow: 0 0 38px rgba(125, 211, 252, 0.5);
 }
 
 .hero h1 {
@@ -144,8 +195,11 @@ header {
 }
 
 .hero h1 span {
-  color: var(--cyan);
-  text-shadow: 0 0 25px #00d9ff66;
+  background: linear-gradient(90deg, #ffffff, #a5f3fc, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.45));
 }
 
 .hero p {
@@ -158,13 +212,32 @@ header {
 
 .section-heading {
   text-align: center;
-  margin: 15px 0 27px;
+  margin: 15px 0 18px;
   font-family: 'Sora', sans-serif;
   font-size: 21px;
   letter-spacing: 1px;
 }
 
-.section-heading span { color: var(--cyan); }
+.section-heading span { color: var(--ice); }
+
+.toolbar {
+  width: min(100% - 32px, 570px);
+  margin: 0 auto 22px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(165, 243, 252, 0.38);
+  background: rgba(14, 34, 62, 0.62);
+  backdrop-filter: blur(12px);
+  color: var(--white);
+  font-family: 'Exo 2', sans-serif;
+  font-size: 17px;
+}
+
+.search-input::placeholder { color: #8fb4cf; }
 
 .apps {
   width: min(100% - 32px, 570px);
@@ -178,30 +251,33 @@ header {
   position: relative;
   overflow: hidden;
   padding: 23px;
-  border: 1px solid #087cff55;
+  border: 1px solid rgba(186, 230, 253, 0.32);
+  border-top: 2px solid rgba(224, 242, 254, 0.7);
   border-radius: 20px;
-  background: linear-gradient(145deg, #11284a, #091326);
-  box-shadow: 0 12px 35px #0005;
+  background: linear-gradient(145deg, rgba(24, 58, 96, 0.58), rgba(8, 22, 42, 0.78));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transition: .25s;
 }
 
 .app-card::before {
   content: "";
   position: absolute;
-  width: 150px;
-  height: 150px;
-  top: -75px;
+  width: 170px;
+  height: 170px;
+  top: -80px;
   right: -70px;
   border-radius: 50%;
-  background: #00d9ff25;
-  filter: blur(40px);
+  background: rgba(186, 230, 253, 0.22);
+  filter: blur(42px);
   pointer-events: none;
 }
 
 .app-card:hover {
   transform: translateY(-4px);
-  border-color: var(--cyan);
-  box-shadow: 0 12px 35px #087cff35;
+  border-color: var(--ice);
+  box-shadow: 0 16px 40px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .app-info {
@@ -217,8 +293,9 @@ header {
   flex-shrink: 0;
   object-fit: cover;
   border-radius: 17px;
-  border: 1px solid #00d9ff77;
-  background: #0c1a31;
+  border: 1px solid rgba(186, 230, 253, 0.55);
+  background: #0c1f3a;
+  box-shadow: 0 0 16px rgba(125, 211, 252, 0.22);
 }
 
 .app-name {
@@ -228,12 +305,12 @@ header {
 }
 
 .version {
-  color: #a8c9e8;
+  color: #b7dcf2;
   font-size: 16px;
 }
 
 .app-desc {
-  color: #c0d1e8;
+  color: #d6ecfa;
   font-size: 18px;
   line-height: 1.5;
   margin-bottom: 20px;
@@ -248,37 +325,49 @@ header {
   gap: 10px;
   padding: 13px;
   border-radius: 50px;
-  border: 1px solid #8bffb8;
-  background: linear-gradient(100deg, #008c3c, #00d957);
-  color: white;
+  border: 1px solid #e0f2fe;
+  background: linear-gradient(100deg, #0284c7, #38bdf8, #7dd3fc);
+  color: #031526;
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 900;
   cursor: pointer;
   font-family: 'Exo 2', sans-serif;
-  box-shadow: 0 5px 20px #00d95735;
+  box-shadow: 0 6px 22px rgba(56, 189, 248, 0.35);
   transition: .2s;
 }
 
 .install:hover {
-  background: linear-gradient(100deg, #00ad4e, #43f99b);
-  box-shadow: 0 7px 28px #00d95766;
+  background: linear-gradient(100deg, #0ea5e9, #7dd3fc, #e0f2fe);
+  box-shadow: 0 8px 30px rgba(165, 243, 252, 0.55);
   transform: translateY(-2px);
 }
 
 .install:active { transform: scale(.98); }
 
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 28px;
+  border: 1px dashed rgba(165, 243, 252, 0.45);
+  border-radius: 16px;
+  color: var(--muted);
+  font-size: 17px;
+  background: rgba(14, 34, 62, 0.4);
+}
+
 .about {
   width: min(100% - 32px, 570px);
   margin: 35px auto 50px;
   padding: 22px;
-  border: 1px solid #00d9ff33;
+  border: 1px solid rgba(186, 230, 253, 0.28);
   border-radius: 17px;
-  background: #ffffff07;
+  background: rgba(186, 230, 253, 0.06);
+  backdrop-filter: blur(12px);
   text-align: center;
 }
 
 .about h3 {
-  color: var(--cyan);
+  color: var(--ice);
   margin-bottom: 10px;
   font-family: 'Sora', sans-serif;
   font-size: 16px;
@@ -292,14 +381,15 @@ header {
 
 footer {
   padding: 27px 15px;
-  border-top: 1px solid #087cff33;
+  border-top: 1px solid rgba(165, 243, 252, 0.2);
   text-align: center;
   color: var(--muted);
   font-size: 16px;
+  background: rgba(4, 13, 28, 0.55);
 }
 
 footer strong {
-  color: var(--cyan);
+  color: var(--ice);
   font-family: 'Sora', sans-serif;
 }
 
@@ -311,8 +401,8 @@ footer strong {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: #030916e8;
-  backdrop-filter: blur(9px);
+  background: rgba(4, 13, 28, 0.85);
+  backdrop-filter: blur(12px);
 }
 
 .overlay.show { display: flex; }
@@ -320,18 +410,19 @@ footer strong {
 .loader-box {
   width: min(100%, 300px);
   padding: 30px 20px;
-  border: 1px solid #00d9ff77;
+  border: 1px solid rgba(165, 243, 252, 0.5);
   border-radius: 20px;
-  background: #0d1930;
+  background: rgba(11, 29, 54, 0.92);
   text-align: center;
+  box-shadow: 0 12px 40px rgba(56, 189, 248, 0.25);
 }
 
 .spinner {
   width: 45px;
   height: 45px;
   margin: 0 auto 18px;
-  border: 4px solid #ffffff20;
-  border-top-color: var(--cyan);
+  border: 4px solid rgba(224, 242, 254, 0.2);
+  border-top-color: var(--ice);
   border-radius: 50%;
   animation: spin .8s linear infinite;
 }
@@ -351,6 +442,13 @@ footer strong {
   to { transform: rotate(360deg); }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .spinner, .snowflake { animation: none; }
+  .snow-layer { display: none; }
+  .app-card, .install { transition: none; }
+}
+
 @media(max-width: 400px) {
   .app-card { padding: 18px; }
   .app-logo { width: 65px; height: 65px; }
@@ -361,6 +459,8 @@ footer strong {
 
 <body>
 
+<div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
 <header>
   <a href="#" class="brand">
     <img class="brand-logo"
@@ -370,11 +470,11 @@ footer strong {
   </a>
 
   <button class="menu-btn" id="menuBtn"
-          aria-label="Open menu" aria-expanded="false">☰</button>
+          aria-label="Open menu" aria-controls="menu" aria-expanded="false">☰</button>
 </header>
 
-<nav class="menu" id="menu">
-  <a href="#">🏠 Home</a>
+<nav class="menu" id="menu" aria-label="Primary navigation">
+  <a href="#">❄️ Home</a>
   <a href="#apps">🎮 All Apps</a>
   <a href="#about">ℹ️ About</a>
 </nav>
@@ -382,9 +482,7 @@ footer strong {
 <main>
 
 <section class="hero">
-  <img class="hero-symbol"
-    src="https://raw.githubusercontent.com/cronyff644/website/main/WhatsApp%20Image%202026-10-26%20at%209.43.09%20PM.jpeg"
-    alt="JODD TOP Logo">
+  <div class="hero-badge">❄️ WINTER EDITION ❄️</div>
 
 
   <h1>WELCOME TO<br><span>JODD TOP</span></h1>
@@ -395,18 +493,23 @@ footer strong {
   AVAILABLE <span>APPLICATIONS</span>
 </h2>
 
-<section class="apps">
+<div class="toolbar">
+  <label for="appSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search applications</label>
+  <input id="appSearch" class="search-input" type="search" placeholder="Search apps by name or feature...">
+</div>
+
+<section class="apps" aria-live="polite">
 
   <article class="app-card">
     <div class="app-info">
-      <img class="app-logo" src="https://raw.githubusercontent.com/cronyff644/website/main/file_0000000046f4820b919c1eddd6b996de.png" alt="Proxy App Logo">
+      <img class="app-logo" src="https://raw.githubusercontent.com/koushiksarkar502/website7/main/file_00000000626882078c96abf05e7fc18f.png" alt="Proxy App Logo">
       <div>
-        <h3 class="app-name">PROXY SERVER</h3>
+        <h3 class="app-name">WINTER  PROXY SERVER</h3>
         <p class="version">Version 1.0.0</p>
       </div>
     </div>
-    <p class="app-desc">Explore PROXY SERVER . Tap below to visit its download page.</p>
-    <a class="install" href="https://dasboard7.vercel.app/s/1gvscb"> Install Now 🚀</a>
+    <p class="app-desc">Explore PROXY SERVER. Tap below to visit its download page.</p>
+    <a class="install" href="https://dasboard7.vercel.app/s/1gvscb">Install Now ❄️</a>
   </article>
 
   <article class="app-card">
@@ -433,17 +536,19 @@ footer strong {
     <a class="install" href="https://dasboard7.vercel.app/s/1gvscb">⬇ Install Now</a>
   </article>
 
+  <p class="empty-state" id="emptyState">No matching apps found.</p>
+
 </section>
 
 <section class="about" id="about">
-  <h3>⚡ ABOUT JODD TOP</h3>
+  <h3>❄️ ABOUT JODD TOP</h3>
   <p>Welcome to JODD TOP! Explore our app collection and enjoy a simple browsing experience.</p>
 </section>
 
 </main>
 
 <footer>
-  <p>Made with ⚡ by <strong>JODD TOP</strong></p>
+  <p>Made with ❄️ by <strong>JODD TOP</strong></p>
   <p>© <span id="year"></span> JODD TOP. All rights reserved.</p>
 </footer>
 
@@ -456,22 +561,74 @@ footer strong {
 </div>
 
 <script>
+// Snowfall Generator
+const snowLayer = document.getElementById('snowLayer');
+const flakeCount = 28;
+const symbols = ['❄', '❅', '•'];
+
+for (let i = 0; i < flakeCount; i++) {
+  const flake = document.createElement('span');
+  flake.className = 'snowflake';
+  flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  flake.style.left = Math.random() * 100 + 'vw';
+  flake.style.fontSize = (Math.random() * 12 + 8) + 'px';
+  flake.style.opacity = (Math.random() * 0.5 + 0.3).toFixed(2);
+  flake.style.animationDuration = (Math.random() * 8 + 7) + 's';
+  flake.style.animationDelay = (Math.random() * -15) + 's';
+  snowLayer.appendChild(flake);
+}
+
 const menuBtn = document.getElementById('menuBtn');
 const menu = document.getElementById('menu');
 const overlay = document.getElementById('overlay');
+const appSearch = document.getElementById('appSearch');
+const cards = [...document.querySelectorAll('.app-card')];
+const emptyState = document.getElementById('emptyState');
+const fallbackLogo = 'https://raw.githubusercontent.com/cronyff644/website/main/WhatsApp%20Image%202026-10-26%20at%209.43.09%20PM.jpeg';
 
-menuBtn.addEventListener('click', () => {
-  const open = menu.classList.toggle('open');
+function setMenuOpen(open) {
+  menu.classList.toggle('open', open);
   menuBtn.textContent = open ? '✕' : '☰';
   menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
+menuBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setMenuOpen(!menu.classList.contains('open'));
+});
+
+document.addEventListener('click', (e) => {
+  if (!menu.contains(e.target) && e.target !== menuBtn) {
+    setMenuOpen(false);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') setMenuOpen(false);
 });
 
 document.querySelectorAll('.menu a').forEach(link => {
-  link.addEventListener('click', () => {
-    menu.classList.remove('open');
-    menuBtn.textContent = '☰';
-    menuBtn.setAttribute('aria-expanded', 'false');
+  link.addEventListener('click', () => setMenuOpen(false));
+});
+
+document.querySelectorAll('.app-logo').forEach(img => {
+  img.addEventListener('error', () => {
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = '1';
+    img.src = fallbackLogo;
   });
+});
+
+appSearch.addEventListener('input', () => {
+  const q = appSearch.value.trim().toLowerCase();
+  let visible = 0;
+  cards.forEach(card => {
+    const match = card.textContent.toLowerCase().includes(q);
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  emptyState.style.display = visible === 0 ? 'block' : 'none';
 });
 
 document.querySelectorAll('.install').forEach(button => {
@@ -485,6 +642,8 @@ document.querySelectorAll('.install').forEach(button => {
     }, 350);
   });
 });
+
+window.addEventListener('pageshow', () => overlay.classList.remove('show'));
 
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
